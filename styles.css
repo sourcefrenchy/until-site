@@ -1,0 +1,135 @@
+:root {
+  --ink: #f6f1ea;
+  --ink-dim: rgba(246, 241, 234, 0.72);
+  --ink-faint: rgba(246, 241, 234, 0.5);
+  --accent: #f17e5a;
+  --accent-2: #ffc78c;
+  --night-top: #0d1230;
+  --night-bot: #241a36;
+  --card: rgba(255, 255, 255, 0.06);
+  --card-line: rgba(255, 255, 255, 0.1);
+  --radius: 22px;
+  --maxw: 860px;
+  font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  color: var(--ink);
+  background:
+    radial-gradient(120% 90% at 50% 120%, #f9b878 0%, #f17e5a 16%, #7a3b6e 38%, var(--night-bot) 64%, var(--night-top) 100%) fixed;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+/* Starfield (CSS-only, subtle) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent),
+    radial-gradient(1px 1px at 28% 9%, #fff 50%, transparent),
+    radial-gradient(1.5px 1.5px at 47% 22%, #fff 50%, transparent),
+    radial-gradient(1px 1px at 67% 12%, #fff 50%, transparent),
+    radial-gradient(1.2px 1.2px at 82% 25%, #fff 50%, transparent),
+    radial-gradient(1px 1px at 91% 7%, #fff 50%, transparent),
+    radial-gradient(1px 1px at 38% 30%, #fff 50%, transparent);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wrap { position: relative; z-index: 1; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+/* ---------- Nav ---------- */
+nav {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: var(--maxw); margin: 0 auto; padding: 22px 24px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; letter-spacing: -0.02em; }
+.brand .mark {
+  width: 26px; height: 26px; border-radius: 8px;
+  background: radial-gradient(circle at 50% 70%, var(--accent-2), var(--accent) 55%, #7a3b6e 100%);
+  box-shadow: 0 0 16px rgba(241, 126, 90, 0.6);
+}
+nav a { color: var(--ink-dim); text-decoration: none; font-size: 15px; font-weight: 500; margin-left: 20px; transition: color .2s; }
+nav a:hover { color: var(--ink); }
+
+/* ---------- Hero ---------- */
+header.hero { text-align: center; padding: 56px 0 34px; }
+.sun-scene {
+  position: relative; width: 100%; max-width: 460px; height: 200px; margin: 0 auto 34px;
+  border-radius: 26px; overflow: hidden;
+  background: linear-gradient(180deg, #1b1f44 0%, #5a3a70 46%, #f17e5a 74%, #ffce91 100%);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.4), inset 0 0 0 1px rgba(255,255,255,0.08);
+}
+.sun-scene .sun {
+  position: absolute; left: 50%; bottom: 26%; transform: translateX(-50%);
+  width: 84px; height: 84px; border-radius: 50%;
+  background: radial-gradient(circle at 42% 38%, #fff, #ffd79a 42%, #ff9d5c 100%);
+  box-shadow: 0 0 50px 14px rgba(255, 175, 110, 0.75);
+}
+.sun-scene .horizon {
+  position: absolute; left: 0; right: 0; bottom: 26%; height: 1px;
+  background: rgba(255, 220, 180, 0.7);
+}
+.sun-scene .ground {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 26%;
+  background: linear-gradient(180deg, rgba(60,30,40,0.7), rgba(20,10,18,0.95));
+}
+
+h1 { font-size: clamp(38px, 7vw, 60px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; }
+.tagline { font-size: clamp(17px, 2.6vw, 21px); color: var(--ink-dim); margin: 16px auto 6px; max-width: 30ch; }
+.kicker { text-transform: uppercase; letter-spacing: 0.18em; font-size: 12px; font-weight: 700; color: var(--accent-2); margin-bottom: 14px; }
+
+.cta { display: inline-flex; align-items: center; gap: 9px; margin-top: 26px;
+  background: var(--ink); color: #1a1226; font-weight: 700; font-size: 16px;
+  padding: 14px 26px; border-radius: 999px; text-decoration: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35); transition: transform .15s ease; }
+.cta:hover { transform: translateY(-2px); }
+.cta.secondary { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--card-line); margin-left: 10px; }
+.price-note { display: block; margin-top: 14px; font-size: 14px; color: var(--ink-faint); }
+
+/* ---------- Sections ---------- */
+section { padding: 30px 0; }
+h2 { font-size: clamp(24px, 4vw, 32px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+.lead { color: var(--ink-dim); max-width: 56ch; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 26px; }
+.feature { background: var(--card); border: 1px solid var(--card-line); border-radius: var(--radius); padding: 22px; backdrop-filter: blur(8px); }
+.feature .ico { font-size: 26px; margin-bottom: 12px; }
+.feature h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+.feature p { font-size: 14.5px; color: var(--ink-dim); }
+
+/* ---------- Article (privacy / support) ---------- */
+.article { background: var(--card); border: 1px solid var(--card-line); border-radius: var(--radius);
+  padding: 34px clamp(22px, 5vw, 44px); margin: 28px 0 48px; backdrop-filter: blur(8px); }
+.article h2 { margin-top: 28px; font-size: 21px; }
+.article h2:first-child { margin-top: 0; }
+.article p, .article li { color: var(--ink-dim); margin-top: 12px; font-size: 15.5px; }
+.article ul { margin-top: 10px; padding-left: 22px; }
+.article li { margin-top: 8px; }
+.article a { color: var(--accent-2); }
+.article strong { color: var(--ink); font-weight: 700; }
+.updated { font-size: 13px; color: var(--ink-faint); letter-spacing: 0.02em; }
+
+.pill { display: inline-block; font-size: 12.5px; font-weight: 700; color: #1a1226;
+  background: var(--accent-2); padding: 5px 12px; border-radius: 999px; }
+
+/* ---------- Footer ---------- */
+footer { text-align: center; padding: 40px 0 60px; color: var(--ink-faint); font-size: 14px; }
+footer a { color: var(--ink-dim); text-decoration: none; margin: 0 10px; }
+footer a:hover { color: var(--ink); }
+.divider { height: 1px; background: var(--card-line); max-width: var(--maxw); margin: 0 auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sun-scene .sun { animation: rise 6s ease-in-out infinite alternate; }
+  @keyframes rise { from { bottom: 22%; } to { bottom: 30%; } }
+}
